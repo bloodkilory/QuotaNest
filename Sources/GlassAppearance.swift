@@ -23,6 +23,15 @@ enum GlassAppearance {
         backdrop.wantsLayer = true
         backdrop.layer?.cornerRadius = cornerRadius
         backdrop.layer?.masksToBounds = true
+        let mask = NSImage(size: NSSize(width: cornerRadius * 2, height: cornerRadius * 2), flipped: false) { rect in
+            let path = NSBezierPath(roundedRect: rect, xRadius: cornerRadius, yRadius: cornerRadius)
+            NSColor.black.setFill()
+            path.fill()
+            return true
+        }
+        mask.capInsets = NSEdgeInsets(top: cornerRadius, left: cornerRadius, bottom: cornerRadius, right: cornerRadius)
+        mask.resizingMode = .stretch
+        backdrop.maskImage = mask
         backdrop.addSubview(content)
         return backdrop
     }
