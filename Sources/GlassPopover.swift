@@ -12,7 +12,7 @@ final class GlassPopover: NSPanel, NSWindowDelegate {
         hasShadow = true
         hidesOnDeactivate = false
         isReleasedWhenClosed = false
-        level = .popUpMenu
+        level = .floating
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary]
         delegate = self
     }
